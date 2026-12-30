@@ -9,7 +9,7 @@ import io.github.togar2.pvp.feature.fall.FallFeature;
 import net.minestom.server.ServerFlag;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.instance.block.Block;
-import net.minestom.server.network.packet.server.play.ParticlePacket;
+import net.minestom.server.network.packet.server.play.ExplosionPacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.testing.Env;
 import net.minestom.testing.EnvTest;
@@ -31,12 +31,12 @@ public final class WindChargeTest {
         windCharge.setInstance(instance, new Pos(9.0, 41.5, 8.0)).join();
         windCharge.setVelocity(new Vec(1.5 * ServerFlag.SERVER_TICKS_PER_SECOND, 0.0, 0.0));
 
-        var particles = connection.trackIncoming(ParticlePacket.class);
+        var particles = connection.trackIncoming(ExplosionPacket.class);
         for (var tick = 0; tick < 5; tick++) env.tick();
 
         var bursts = particles.collect().stream().filter(packet -> packet.particle().equals(Particle.GUST_EMITTER_LARGE)).toList();
         assertEquals(1, bursts.size());
-        assertTrue(bursts.getFirst().x() > 11.6, "explosion center x " + bursts.getFirst().x());
+        assertTrue(bursts.getFirst().center().x() > 11.6, "explosion center x " + bursts.getFirst().center().x());
         assertTrue(viewer.isOnline());
     }
 
@@ -56,6 +56,7 @@ public final class WindChargeTest {
         windCharge.setInstance(instance, new Pos(0.0, 70.0, 1.0)).join();
         windCharge.onHit(player);
 
+        assertTrue(player.getVelocity().z() < 0.0);
         assertEquals(70.0, player.getTag(VanillaFallFeature.CURRENT_IMPULSE_IMPACT_Y));
         assertEquals(40, player.getTag(VanillaFallFeature.CURRENT_IMPULSE_CONTEXT_RESET_GRACE_TIME));
     }

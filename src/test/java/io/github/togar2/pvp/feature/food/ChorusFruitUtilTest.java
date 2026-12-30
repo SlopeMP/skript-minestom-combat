@@ -40,7 +40,7 @@ public final class ChorusFruitUtilTest {
 
             teleports++;
             assertFalse(BlockUtil.hasCollision(blockGetter, position, entity.getBoundingBox()));
-            assertTrue(blockGetter.getBlock(position.blockX(), position.blockY() - 1, position.blockZ()).blocksMotion());
+            assertTrue(net.minestom.server.instance.block.BlockTags.BLOCKS_MOTION.contains(net.minestom.server.MinecraftServer.getRegistries().blocks(), blockGetter.getBlock(position.blockX(), position.blockY() - 1, position.blockZ())));
         }
 
         assertTrue(teleports > 0);

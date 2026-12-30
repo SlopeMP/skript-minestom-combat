@@ -156,7 +156,7 @@ public final class WindCharge extends CustomEntityProjectile {
 		if (entity instanceof Player player) {
 			if (player.getGameMode() == GameMode.SPECTATOR) return false;
 			if (player.getGameMode() == GameMode.CREATIVE && player.isFlying()) return false;
-			this.fallFeature.setIgnoreFallDamageFromCurrentImpulse(player);
+			this.fallFeature.setIgnoreFallDamageFromCurrentImpulse(player, player.getPosition().y());
 			player.sendPacket(new ExplosionPacket(center, 1.2f, 0, Particle.GUST_EMITTER_LARGE,
 				SoundEvent.ENTITY_WIND_CHARGE_WIND_BURST, WeightedList.of()));
 			CombatPlayer.applyImpulse(player, knockbackVelocity.mul(ticksPerSecond));

@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public final class CombatPlayerImplTest {
     @Test
     public void glidingBuildsForwardSpeedFromTheLookDirection(Env env) {
-        MinecraftServer.getConnectionManager().setPlayerProvider(CombatPlayerImpl::new);
+        MinecraftServer.getConnectionManager().setPlayerProvider((conn, profile) -> new CombatPlayerImpl(null, conn, profile));
         var instance = env.createFlatInstance();
         var player = assertInstanceOf(CombatPlayerImpl.class,
                 env.createPlayer(instance, new Pos(8.0, 60.0, 8.0, 0.0F, 30.0F)));
@@ -30,7 +30,7 @@ public final class CombatPlayerImplTest {
 
     @Test
     public void groundPredictionStartsFromTheReportedMovement(Env env) {
-        MinecraftServer.getConnectionManager().setPlayerProvider(CombatPlayerImpl::new);
+        MinecraftServer.getConnectionManager().setPlayerProvider((conn, profile) -> new CombatPlayerImpl(null, conn, profile));
         var instance = env.createFlatInstance();
         var player = assertInstanceOf(CombatPlayerImpl.class,
                 env.createPlayer(instance, new Pos(8.0, 47.0, 8.0)));

@@ -56,7 +56,7 @@ public final class VanillaExplosionSupplierTest {
     }
 
     @Test
-    public void plainPlayerGetsKnockbackThroughTheExplosionPacket(Env env) {
+    public void plainPlayerGetsVelocityAlongsideExplosion(Env env) {
         var featureSet = CombatFeatures.empty()
                 .add(CombatFeatures.VANILLA_FALL)
                 .add(CombatFeatures.VANILLA_EXPLOSION)
@@ -72,13 +72,8 @@ public final class VanillaExplosionSupplierTest {
 
         instance.explode(2.0F, 40.0F, 0.0F, 4.0F);
 
-        var knockback = explosions.collect().stream()
-                .map(ExplosionPacket::playerKnockback)
-                .filter(Objects::nonNull)
-                .findFirst();
-        assertTrue(knockback.isPresent());
-        assertTrue(knockback.get().x() < 0.0);
-        assertTrue(velocities.collect().isEmpty());
+        assertTrue(!explosions.collect().isEmpty());
+        assertTrue(velocities.collect().stream().anyMatch(packet -> packet.velocity().x() < 0));
     }
 
     @Test

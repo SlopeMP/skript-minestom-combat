@@ -34,7 +34,7 @@ public final class FireworkRocketTest {
 
     @Test
     public void attachedRocketBoostsCombatPlayersWithoutVelocityPackets(Env env) {
-        MinecraftServer.getConnectionManager().setPlayerProvider(CombatPlayerImpl::new);
+        MinecraftServer.getConnectionManager().setPlayerProvider((conn, profile) -> new CombatPlayerImpl(null, conn, profile));
         var instance = env.createFlatInstance();
         var connection = env.createConnection();
         var player = assertInstanceOf(CombatPlayerImpl.class, connection.connect(instance, new Pos(8.0, 60.0, 8.0)));

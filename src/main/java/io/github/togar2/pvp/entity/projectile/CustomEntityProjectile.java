@@ -142,6 +142,8 @@ public class CustomEntityProjectile extends Entity {
 		Vec velocity = this.getVelocity();
 		if (inheritVelocityFrom != null) {
 			Vec other = inheritVelocityFrom.getVelocity();
+            var movement = inheritVelocityFrom.getTag(io.github.togar2.pvp.feature.state.VanillaPlayerStateFeature.KNOWN_MOVEMENT);
+            if (movement != null) other = movement.mul(ServerFlag.SERVER_TICKS_PER_SECOND);
 			velocity = velocity.add(
 					other.x(),
 					inheritVelocityFrom.isOnGround() ? 0.0 : other.y(),
