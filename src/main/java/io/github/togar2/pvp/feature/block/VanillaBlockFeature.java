@@ -1,5 +1,6 @@
 package io.github.togar2.pvp.feature.block;
 
+import net.minestom.server.MinecraftServer;
 import java.util.concurrent.ThreadLocalRandom;
 
 import io.github.togar2.pvp.damage.DamageTypeInfo;
@@ -93,7 +94,7 @@ public class VanillaBlockFeature implements BlockFeature {
     private boolean isBypassedBy(BlocksAttacks blocksAttacks, Damage damage) {
         var bypassedBy = blocksAttacks.bypassedBy();
 
-        return bypassedBy != null && bypassedBy.contains(damage.getType());
+        return bypassedBy != null && bypassedBy.contains(MinecraftServer.getDamageTypeRegistry(), damage.getType());
     }
 
     private float resolveBlockedDamage(BlocksAttacks blocksAttacks, Damage damage, float amount, double blockingAngle) {
@@ -105,7 +106,7 @@ public class VanillaBlockFeature implements BlockFeature {
 
             var typeFilter = reduction.type();
 
-            if (typeFilter != null && !typeFilter.contains(damageTypeKey)) continue;
+            if (typeFilter != null && !typeFilter.contains(MinecraftServer.getDamageTypeRegistry(), damageTypeKey)) continue;
 
             blocked += Math.clamp(reduction.base() + reduction.factor() * amount, 0.0F, amount);
         }

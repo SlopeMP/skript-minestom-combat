@@ -1,5 +1,6 @@
 package io.github.togar2.pvp.feature.food;
 
+import net.minestom.server.MinecraftServer;
 import io.github.togar2.pvp.feature.FeatureType;
 import io.github.togar2.pvp.feature.RegistrableFeature;
 import io.github.togar2.pvp.feature.config.DefinedFeature;
@@ -212,13 +213,13 @@ public class VanillaFoodFeature implements FoodFeature, RegistrableFeature {
                     ));
                 }
             }
-            case RemoveEffects(RegistryTag<PotionEffect> potionEffects) -> entity.getActiveEffects().stream()
+            case RemoveEffects(var potionEffects) -> entity.getActiveEffects().stream()
                     .map(TimedPotion::potion)
                     .map(Potion::effect)
-                    .filter(potionEffects::contains)
+                    .filter(active -> potionEffects.contains(MinecraftServer.getRegistries().potionEffect(), active))
                     .forEach(entity::removeEffect);
             case ClearAllEffects ignored -> entity.clearEffects();
-            case TeleportRandomly(float diameter) -> ChorusFruitUtil.tryChorusTeleport(entity, diameter);
+            case TeleportRandomly(float diameter, boolean _) -> ChorusFruitUtil.tryChorusTeleport(entity, diameter);
             case PlaySound(SoundEvent sound) -> ViewUtil.viewersAndSelf(entity).playSound(Sound.sound(
                     sound, Sound.Source.PLAYER,
                     1.0F, 1.0F

@@ -117,7 +117,7 @@ public final class WindCharge extends CustomEntityProjectile {
 
 		for (Player viewer : getViewers()) {
 			if (receivedKb.contains(viewer)) continue;
-			viewer.sendPacket(new ExplosionPacket(center, 1.2f, 0, Vec.ZERO, Particle.GUST_EMITTER_LARGE,
+			viewer.sendPacket(new ExplosionPacket(center, 1.2f, 0, Particle.GUST_EMITTER_LARGE,
 				SoundEvent.ENTITY_WIND_CHARGE_WIND_BURST, WeightedList.of()));
 		}
 	}
@@ -157,9 +157,9 @@ public final class WindCharge extends CustomEntityProjectile {
 			if (player.getGameMode() == GameMode.SPECTATOR) return false;
 			if (player.getGameMode() == GameMode.CREATIVE && player.isFlying()) return false;
 			this.fallFeature.setIgnoreFallDamageFromCurrentImpulse(player);
-			player.sendPacket(new ExplosionPacket(center, 1.2f, 0, knockbackVelocity, Particle.GUST_EMITTER_LARGE,
+			player.sendPacket(new ExplosionPacket(center, 1.2f, 0, Particle.GUST_EMITTER_LARGE,
 				SoundEvent.ENTITY_WIND_CHARGE_WIND_BURST, WeightedList.of()));
-			if (player instanceof CombatPlayer combatPlayer) combatPlayer.setVelocityNoUpdate(vel -> vel.add(knockbackVelocity.mul(ticksPerSecond)));
+			CombatPlayer.applyImpulse(player, knockbackVelocity.mul(ticksPerSecond));
 		} else {
 			entity.setVelocity(entity.getVelocity().add(knockbackVelocity.mul(ticksPerSecond)));
 		}

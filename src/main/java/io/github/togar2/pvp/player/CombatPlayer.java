@@ -57,6 +57,12 @@ public interface CombatPlayer {
 
     void sendImmediateVelocityUpdate();
 
+    // Since 26.4 the explosion packet carries visuals and sound only.
+    static void applyImpulse(Player player, Vec impulse) {
+        player.setVelocity(player.getVelocity().add(impulse));
+        if (player instanceof CombatPlayer combat) combat.sendImmediateVelocityUpdate();
+    }
+
     default boolean hasHorizontalCollision() {
         return false;
     }

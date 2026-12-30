@@ -1,5 +1,6 @@
 package io.github.togar2.pvp.feature.attributes;
 
+import net.minestom.server.MinecraftServer;
 import io.github.togar2.pvp.enchantment.EnchantmentAttributes;
 import io.github.togar2.pvp.feature.FeatureType;
 import io.github.togar2.pvp.feature.RegistrableFeature;
@@ -131,7 +132,7 @@ public class VanillaEquipmentFeature implements EquipmentFeature, RegistrableFea
 
         var allowedEntities = equippable.allowedEntities();
         return equippable.slot() == slot
-                && (allowedEntities == null || allowedEntities.contains(EntityType.PLAYER));
+                && (allowedEntities == null || allowedEntities.contains(MinecraftServer.getRegistries().entityType(), EntityType.PLAYER));
     }
 
     private boolean shouldCancelArmorRemoval(Player player, Click click) {

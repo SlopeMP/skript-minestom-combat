@@ -1,5 +1,7 @@
 package io.github.togar2.pvp.feature.environment;
 
+import net.minestom.server.instance.block.BlockTags;
+import net.minestom.server.MinecraftServer;
 import io.github.togar2.pvp.feature.FeatureType;
 import io.github.togar2.pvp.feature.RegistrableFeature;
 import io.github.togar2.pvp.feature.config.DefinedFeature;
@@ -249,7 +251,7 @@ public final class VanillaEnvironmentDamageFeature implements EnvironmentDamageF
     }
 
     private boolean isSuffocating(Block block) {
-        if (block.air() || !block.blocksMotion()) return false;
+        if (block.air() || !BlockTags.BLOCKS_MOTION.contains(MinecraftServer.getRegistries().blocks(), block)) return false;
 
         var shape = block.collisionShape();
         for (var face : BlockFace.values()) {

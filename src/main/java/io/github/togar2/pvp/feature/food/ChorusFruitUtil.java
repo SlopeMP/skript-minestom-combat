@@ -1,5 +1,6 @@
 package io.github.togar2.pvp.feature.food;
 
+import net.minestom.server.instance.block.BlockTags;
 import io.github.togar2.pvp.utils.BlockUtil;
 import io.github.togar2.pvp.utils.ChunkBlockGetter;
 import io.github.togar2.pvp.utils.ViewUtil;
@@ -28,7 +29,7 @@ public class ChorusFruitUtil {
         var blockY = to.blockY();
         var landed = false;
         while (!landed && blockY > minY) {
-            if (blockGetter.getBlock(to.blockX(), blockY - 1, to.blockZ()).blocksMotion()) {
+            if (BlockTags.BLOCKS_MOTION.contains(MinecraftServer.getRegistries().blocks(), blockGetter.getBlock(to.blockX(), blockY - 1, to.blockZ()))) {
                 landed = true;
             } else {
                 y--;

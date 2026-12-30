@@ -1,5 +1,6 @@
 package io.github.togar2.pvp.feature.fall;
 
+import net.minestom.server.MinecraftServer;
 import io.github.togar2.pvp.feature.FeatureType;
 import io.github.togar2.pvp.feature.RegistrableFeature;
 import io.github.togar2.pvp.feature.config.DefinedFeature;
@@ -417,8 +418,9 @@ public class VanillaFallFeature implements FallFeature, RegistrableFeature {
     private void playBlockFallSound(LivingEntity entity, Block block) {
         if (block.air()) return;
 
-        var soundType = block.blockSoundType();
-        if (soundType == null) return;
+        if (block.blockSoundSet() == null) return;
+        var soundType = MinecraftServer.getRegistries().blockSoundSet().get(block.blockSoundSet());
+        if (soundType == null || soundType.fallSound() == null) return;
 
         entity.getViewersAsAudience().playSound(Sound.sound(
                 soundType.fallSound(),
