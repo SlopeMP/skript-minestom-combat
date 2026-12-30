@@ -12,6 +12,10 @@ public class ProjectileCollideEntityWrapper extends EventWrapper<ProjectileColli
 
 	static {
 		EventValues.registerEventValue(EventValue.builder(ProjectileCollideEntityWrapper.class, Entity.class)
+			.patterns("projectile")
+			.getter(from -> from.getEvent().getEntity())
+			.build());
+		EventValues.registerEventValue(EventValue.builder(ProjectileCollideEntityWrapper.class, Entity.class)
 			.patterns("victim", "target")
 			.getter(from -> from.getEvent().getTarget())
 			.build());

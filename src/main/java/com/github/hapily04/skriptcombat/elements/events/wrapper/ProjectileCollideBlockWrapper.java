@@ -11,6 +11,10 @@ import org.skriptlang.skript.bukkit.lang.eventvalue.EventValue;
 public class ProjectileCollideBlockWrapper extends EventWrapper<ProjectileCollideWithBlockEvent> implements EntityInstanceEventMarker {
 
 	static {
+		EventValues.registerEventValue(EventValue.builder(ProjectileCollideBlockWrapper.class, net.minestom.server.entity.Entity.class)
+			.patterns("projectile")
+			.getter(from -> from.getEvent().getEntity())
+			.build());
 		EventValues.registerEventValue(EventValue.simple(ProjectileCollideBlockWrapper.class, Block.class, from -> from.getEvent().getBlock()));
 		EventValues.registerEventValue(EventValue.simple(ProjectileCollideBlockWrapper.class, Point.class, from -> from.getEvent().getCollisionPosition()));
 	}
