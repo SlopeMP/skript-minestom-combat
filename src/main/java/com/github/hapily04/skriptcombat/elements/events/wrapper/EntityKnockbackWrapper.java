@@ -6,13 +6,19 @@ import ch.njol.skript.events.wrapper.marker.EntityInstanceEventMarker;
 import ch.njol.skript.registrations.EventValues;
 import io.github.togar2.pvp.events.EntityKnockbackEvent;
 import io.github.togar2.pvp.feature.knockback.KnockbackSettings;
-import net.minestom.server.ServerFlag;
+import net.minestom.server.property.ServerProperties;
 import net.minestom.server.entity.Entity;
+import java.util.Locale;
 import org.skriptlang.skript.bukkit.lang.eventvalue.EventValue;
 
 public class EntityKnockbackWrapper extends EventWrapper<EntityKnockbackEvent> implements EntityInstanceEventMarker {
 
 	static {
+		EventValues.registerEventValue(EventValue.builder(EntityKnockbackWrapper.class, String.class)
+			.patterns("knockback-type")
+			.getter(from -> from.getEvent().getKnockbackType().name().toLowerCase(Locale.ROOT))
+			.build());
+
 		EventValues.registerEventValue(EventValue.builder(EntityKnockbackWrapper.class, Entity.class)
 			.patterns("attacker")
 			.getter(from -> from.getEvent().getAttacker())
@@ -56,7 +62,7 @@ public class EntityKnockbackWrapper extends EventWrapper<EntityKnockbackEvent> i
 	 */
 	private static KnockbackSettings with(KnockbackSettings settings, Double horizontal, Double vertical,
 	                                      Double verticalLimit, Double extraHorizontal, Double extraVertical) {
-		double tps = ServerFlag.SERVER_TICKS_PER_SECOND;
+		double tps = ServerProperties.SERVER_TICKS_PER_SECOND.get();
 		return new KnockbackSettings(
 			(horizontal != null ? horizontal : settings.horizontal()) / tps,
 			(vertical != null ? vertical : settings.vertical()) / tps,

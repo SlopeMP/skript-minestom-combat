@@ -6,7 +6,6 @@ import io.github.togar2.pvp.feature.config.DefinedFeature;
 import io.github.togar2.pvp.feature.config.FeatureConfiguration;
 import io.github.togar2.pvp.player.CombatPlayer;
 import io.github.togar2.pvp.utils.CombatVersion;
-import net.minestom.server.ServerFlag;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.LivingEntity;
@@ -117,6 +116,12 @@ public class VanillaKnockbackFeature implements KnockbackFeature {
                         ? EntityKnockbackEvent.AnimationType.DIRECTIONAL
                         : EntityKnockbackEvent.AnimationType.FIXED;
         var knockbackEvent = new EntityKnockbackEvent(target, source == null ? attacker : source, type, animationType);
+        // Modern attacks supply an impulse, legacy attacks supply a multiplier.
+        // Expose the actual modern impulse to Skript before changing the target's velocity.
+        if (!legacy && extraKnockback > 0) {
+            knockbackEvent.setSettings(KnockbackSettings.builder()
+                    .extraHorizontal(extraKnockback).extraVertical(extraKnockback).build());
+        }
         EventDispatcher.call(knockbackEvent);
         if (knockbackEvent.isCancelled()) return null;
 
@@ -131,8 +136,8 @@ public class VanillaKnockbackFeature implements KnockbackFeature {
             horizontal = settings.extraHorizontal() * extraKnockback;
             vertical = settings.extraVertical() * extraKnockback;
         } else {
-            horizontal = extraKnockback * ServerFlag.SERVER_TICKS_PER_SECOND;
-            vertical = extraKnockback * ServerFlag.SERVER_TICKS_PER_SECOND;
+            horizontal = settings.extraHorizontal();
+            vertical = settings.extraVertical();
         }
 
         horizontal *= (1 - kbResistance);
